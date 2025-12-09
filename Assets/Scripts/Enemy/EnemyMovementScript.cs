@@ -7,6 +7,12 @@ public class EnemyMovementScript : MonoBehaviour
     [Header("Targeting and Movement")]
     [Tooltip("The Transform component of the player object the enemy should follow.")]
     public Transform playerTarget;
+
+    // The CookieManager will ideally populate this.
+    public Transform[] cookieTargets = new Transform[0]; 
+
+    // NEW: The currently chosen target (Player or Cookie)
+    private Transform activeTarget;
     
     // NEW: Reference to the Attack script
     [SerializeField] private EnemyAttackScript enemyAttack; 
@@ -27,7 +33,12 @@ public class EnemyMovementScript : MonoBehaviour
     private const string DEAD_PARAM_NAME = "isDead";
     private const string HIT_PARAM_NAME = "isHit";
     
-    // All Attack Management fields (isAttacking, isCoolingDown, cooldownTime) have been moved to EnemyAttackScript.
+    // NEW: LayerMask for checking cookie targets
+    [SerializeField] private LayerMask cookieLayer; 
+    
+    // Time variable to control target refresh rate
+    private float targetCheckTimer = 0f;
+    [SerializeField] private float targetCheckInterval = 0.5f;
 
     void Start()
     {
@@ -64,13 +75,42 @@ public class EnemyMovementScript : MonoBehaviour
             animator.SetBool(DEAD_PARAM_NAME, false);
             animator.SetBool(HIT_PARAM_NAME, false);
         }
-    }
+
+        CookieManager cookieManager = FindFirstObjectByType<CookieManager>();
+        if (cookieManager != null)
+        {
+            // Get the initial list of cookie targets
+            cookieTargets = cookieManager.GetAllActiveCookieTransforms();
+        }
+        }
 
     void Update()
     {
-        if (playerTarget != null)
+        // if (playerTarget != null)
+        // {
+        //     HandleTracking();
+        // }
+
+        targetCheckTimer += Time.deltaTime;
+        if (targetCheckTimer >= targetCheckInterval)
         {
-            HandleTracking();
+            UpdateActiveTarget();
+            targetCheckTimer = 0f;
+        }
+
+        // 2. --- Movement and Attack Execution ---
+        if (activeTarget != null)
+        {
+            HandleTracking(activeTarget);
+        }
+        else if (playerTarget != null)
+        {
+            // If activeTarget is null (e.g., all cookies gone), fallback to player.
+            HandleTracking(playerTarget);
+        }
+        else
+        {
+            StopMovementAnimation();
         }
     }
     
@@ -78,13 +118,59 @@ public class EnemyMovementScript : MonoBehaviour
 
     // --- Movement Logic ---
 
-    private void HandleTracking()
-    {
-        Vector3 playerPosition = playerTarget.position;
-        float distanceToPlayer = Vector3.Distance(transform.position, playerPosition);
+    // private void HandleTracking()
+    // {
+    //     Vector3 playerPosition = playerTarget.position;
+    //     float distanceToPlayer = Vector3.Distance(transform.position, playerPosition);
         
-        // 1. Rotation towards the player (always active when tracking)
-        Vector3 direction = playerPosition - transform.position;
+    //     // 1. Rotation towards the player (always active when tracking)
+    //     Vector3 direction = playerPosition - transform.position;
+    //     direction.y = 0;
+    //     direction.Normalize();
+    //     if (direction != Vector3.zero)
+    //     {
+    //         RotateTowardsDirection(direction);
+    //     }
+
+    //     // 2. Decision: Attack or Move?
+    //     if (distanceToPlayer <= stopDistance)
+    //     {
+    //         // Within attack range. Delegate the decision to the Attack Script.
+    //         // The Attack Script checks if it's busy (attacking or cooling down) and fires if ready.
+    //         if (enemyAttack != null)
+    //         {
+    //             enemyAttack.TryAttack(playerTarget);
+    //         }
+    //         // Stop movement animation while in attack range, even if cooling down.
+    //         StopMovementAnimation(); 
+    //     }
+    //     else // Outside attack range, MUST move
+    //     {
+    //         // Check if the Attack script is currently busy (cooldown/attacking). 
+    //         // If the enemy is busy, it should stay put and finish the action.
+    //         if (enemyAttack != null && enemyAttack.IsBusy())
+    //         {
+    //             StopMovementAnimation(); // Remain idle while busy
+    //             return; 
+    //         }
+            
+    //         // Move towards player
+    //         StartMovementAnimation();
+    //         transform.position = Vector3.MoveTowards(
+    //             transform.position,     
+    //             playerPosition,         
+    //             Time.deltaTime * speed  
+    //         );
+    //     }
+    // }
+
+    private void HandleTracking(Transform target)
+    {
+        Vector3 targetPosition = target.position;
+        float distanceToTarget = Vector3.Distance(transform.position, targetPosition);
+        
+        // 1. Rotation towards the target (always active when tracking)
+        Vector3 direction = targetPosition - transform.position;
         direction.y = 0;
         direction.Normalize();
         if (direction != Vector3.zero)
@@ -93,32 +179,29 @@ public class EnemyMovementScript : MonoBehaviour
         }
 
         // 2. Decision: Attack or Move?
-        if (distanceToPlayer <= stopDistance)
+        if (distanceToTarget <= stopDistance)
         {
             // Within attack range. Delegate the decision to the Attack Script.
-            // The Attack Script checks if it's busy (attacking or cooling down) and fires if ready.
             if (enemyAttack != null)
             {
-                enemyAttack.TryAttack(playerTarget);
+                // Attack always targets the currently active target (could be Player or Cookie)
+                enemyAttack.TryAttack(target); 
             }
-            // Stop movement animation while in attack range, even if cooling down.
             StopMovementAnimation(); 
         }
         else // Outside attack range, MUST move
         {
-            // Check if the Attack script is currently busy (cooldown/attacking). 
-            // If the enemy is busy, it should stay put and finish the action.
             if (enemyAttack != null && enemyAttack.IsBusy())
             {
                 StopMovementAnimation(); // Remain idle while busy
                 return; 
             }
             
-            // Move towards player
+            // Move towards target
             StartMovementAnimation();
             transform.position = Vector3.MoveTowards(
                 transform.position,     
-                playerPosition,         
+                targetPosition,         
                 Time.deltaTime * speed  
             );
         }
@@ -152,6 +235,53 @@ public class EnemyMovementScript : MonoBehaviour
         }
     }
     
-    // All other animation helper methods (StartAttackAnimation, StartHitAnimation, StartDeathAnimation)
-    // have been removed or moved to EnemyAttackScript.
+    private void UpdateActiveTarget()
+    {
+        Transform bestTarget = playerTarget; // Start with the player as the default/fallback target
+        float closestDistanceSqr = float.MaxValue;
+
+        // Step 1: Find the closest cookie
+        // The cookieTargets array MUST be populated by the CookieManager at the start!
+        foreach (Transform cookie in cookieTargets)
+        {
+            // Check if the cookie object still exists.
+            if (cookie != null)
+            {
+                float sqrDistance = (cookie.position - transform.position).sqrMagnitude;
+                
+                if (sqrDistance < closestDistanceSqr)
+                {
+                    closestDistanceSqr = sqrDistance;
+                    bestTarget = cookie;
+                }
+            }
+        }
+
+        // Step 2: Compare closest cookie distance with Player distance
+        if (playerTarget != null)
+        {
+            float playerDistanceSqr = (playerTarget.position - transform.position).sqrMagnitude;
+            
+            // If a cookie was found AND the closest cookie is closer than the player,
+            // OR if the player is the only target, set the best target.
+            // Note: If no cookies exist, bestTarget remains playerTarget.
+            
+            // The enemy prefers the *closest* available target, which could be the player 
+            // even if cookies exist, but typically cookies are closer (on the table).
+            // Since we initialized bestTarget to playerTarget, we only need to check if 
+            // the distance found for cookies is better than the current closestDistanceSqr (which might be player's distance).
+            
+            if (playerDistanceSqr < closestDistanceSqr)
+            {
+                // If the player is closer than the closest cookie (or if no cookies were found)
+                closestDistanceSqr = playerDistanceSqr;
+                bestTarget = playerTarget;
+            }
+        }
+        
+        // Final assignment of the new active target
+        activeTarget = bestTarget;
+        
+        // Debug.Log($"Active Target is now: {activeTarget?.name ?? "None"}");
+    }
 }

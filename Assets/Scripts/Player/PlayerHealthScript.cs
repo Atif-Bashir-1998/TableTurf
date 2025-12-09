@@ -7,7 +7,11 @@ public class PlayerHealthScript : MonoBehaviour
     [SerializeField] int currentHealth;
     [SerializeField] float healthDropInterval = 1.0f;
 
+    private bool isInEnemyAttackZone = false;
     private bool isDead = false;
+
+    [Header("Collision Settings")]
+    // [SerializeField] private LayerMask enemyLayer;
 
     [SerializeField] private HealthbarScript healthbar;
 
@@ -114,6 +118,12 @@ public class PlayerHealthScript : MonoBehaviour
 
     public void StartHitAnimation()
     {
+        if (!isInEnemyAttackZone)
+        {
+            Debug.Log("Enemy tried to hit, but Player was out of range (MISSED).");
+            return; 
+        }
+
         TakeDamage(1);
         if (animator != null)
         {
@@ -144,6 +154,27 @@ public class PlayerHealthScript : MonoBehaviour
             animator.SetBool(HIT_PARAM_NAME, false);
             animator.SetBool(FIRING_PARAM_NAME, false);
             animator.SetBool(MOVEMENT_PARAM_NAME, false);
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log("OnCollisionEnter");
+        // Check if the entering object is on the "Enemy" layer
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        {
+            isInEnemyAttackZone = true;
+            Debug.Log("Player entered Enemy attack zone.");
+        }
+    }
+
+    void OnCollisionExit(Collision collision)
+    {
+        // Check if the exiting object is on the "Enemy" layer
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+        {
+            isInEnemyAttackZone = false;
+            Debug.Log("Player left Enemy attack zone.");
         }
     }
 }
