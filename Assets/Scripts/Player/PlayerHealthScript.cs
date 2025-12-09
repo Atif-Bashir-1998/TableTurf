@@ -1,0 +1,149 @@
+using System.Collections;
+using UnityEngine;
+
+public class PlayerHealthScript : MonoBehaviour
+{
+    [SerializeField] int maxHealth = 10;
+    [SerializeField] int currentHealth;
+    [SerializeField] float healthDropInterval = 1.0f;
+
+    private bool isDead = false;
+
+    [SerializeField] private HealthbarScript healthbar;
+
+    private Coroutine healthDropCoroutine;
+
+    private Animator animator;
+    private const string MOVEMENT_PARAM_NAME = "isRunning";
+    private const string FIRING_PARAM_NAME = "isFiring";
+    private const string DEAD_PARAM_NAME = "isDead";
+    private const string HIT_PARAM_NAME = "isHit";
+
+    [SerializeField] float hitAnimationDuration = 0.5f;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        currentHealth = maxHealth;
+        // healthDropCoroutine = StartCoroutine(HealthDropRoutine());
+
+        animator = GetComponent<Animator>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    private IEnumerator HealthDropRoutine()
+    {
+        while (!isDead)
+        {
+            yield return new WaitForSeconds(healthDropInterval);
+            
+            if (!isDead)
+            {
+                TakeDamage(1);
+            }
+        }
+    }
+
+    public void TakeDamage(int damageAmount)
+    {
+        if (isDead) return;
+        
+        currentHealth -= damageAmount;
+        currentHealth = Mathf.Max(0, currentHealth);
+        
+        // Debug.Log($"Soldier took {damageAmount} damage. Health: {currentHealth}/{maxHealth}");
+        
+        healthbar.UpdateHealthBar(maxHealth, currentHealth);
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        if (isDead) return; // Prevent multiple death calls
+        
+        isDead = true;
+
+        // Stop all coroutines immediately
+        if (healthDropCoroutine != null)
+        {
+            StopCoroutine(healthDropCoroutine);
+        }
+        
+        // Force immediate state change
+        // MaintainDeathState();
+        
+        // Optional: Disable collider or other components
+        // GetComponent<Collider>().enabled = false;
+        
+        Debug.Log("Soldier has died!");
+
+        if (animator != null)
+        {
+            // if(!hasPlayedDeathSound)
+            // {
+            //     SoundFXManager.instance.PlayRandomSoundFXClip(deathSoundClips, transform);
+            //     hasPlayedDeathSound = true;
+            // }
+            animator.SetBool(MOVEMENT_PARAM_NAME, false);
+            animator.SetBool(FIRING_PARAM_NAME, false);
+            animator.SetBool(DEAD_PARAM_NAME, true);
+            animator.SetBool(HIT_PARAM_NAME, false);
+        }
+        
+        // Optional: Start coroutine to disable script after death animation
+        StartCoroutine(DisableAfterDeath());
+    }
+
+    private IEnumerator DisableAfterDeath()
+    {
+        // Wait for death animation to start playing
+        yield return new WaitForSeconds(0.5f);
+        
+        // Completely disable this script to prevent any further updates
+        this.enabled = false;
+    }
+
+    public void StartHitAnimation()
+    {
+        TakeDamage(1);
+        if (animator != null)
+        {
+            // Stop any existing hit coroutine to prevent visual conflicts
+            // StopCoroutine("HitDurationCoroutine");
+            
+            // Start the animation immediately
+            animator.SetBool(HIT_PARAM_NAME, true);
+            
+            // Start the coroutine to turn it off after a delay
+            StartCoroutine(HitDurationCoroutine());
+        }
+    }
+
+    private IEnumerator HitDurationCoroutine()
+    {
+        // Wait for the specified duration (e.g., 0.5 seconds)
+        yield return new WaitForSeconds(hitAnimationDuration);
+        
+        // After the wait, call the End function
+        EndHitAnimation();
+    }
+
+    public void EndHitAnimation()
+    {
+        if (animator != null)
+        {
+            animator.SetBool(HIT_PARAM_NAME, false);
+            animator.SetBool(FIRING_PARAM_NAME, false);
+            animator.SetBool(MOVEMENT_PARAM_NAME, false);
+        }
+    }
+}

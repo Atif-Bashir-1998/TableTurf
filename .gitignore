@@ -1,0 +1,41 @@
+# Unity Generated Files
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Mm]emoryCaptures/
+/[Ss]criptTemplates/
+
+# Visual Studio / Rider Generated Files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.sln.ide
+*.user
+*.userprefs
+*.DS_Store
+
+# Mac OS generated files
+.DS_Store
+
+# Gradle generated files
+.gradle/
+/Assets/AssetStoreTools/
+/Assets/Editor/AssetStoreTools/
+
+.utmp/*
+.vscode/
+./test*
+*Backup*/
+Assets/_Recovery
+Assets/_Recovery.meta
+TableTurf.sln/
+
+Assets/Maximo/Ch15_nonPBR@Hit Reaction.fbx
+Assets/Maximo/Ch15_nonPBR@Death.fbx
+Assets/Maximo/Ch15_nonPBR@Rifle Aiming Idle.fbx
+Assets/Maximo/Ch15_nonPBR@Firing Rifle.fbx
+Assets/Maximo/Ch15_nonPBR@Ch15_nonPBR@Rifle Run.fbx
