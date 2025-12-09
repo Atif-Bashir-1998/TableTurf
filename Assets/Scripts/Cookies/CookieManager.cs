@@ -44,10 +44,16 @@ public class CookieManager : MonoBehaviour
         // Replace this with your actual placement logic (e.g., specific table positions)
         for (int i = 0; i < initialCookieCount; i++)
         {
+            // Vector3 randomPosition = cookieSpawner.position + new Vector3(
+            //     Random.Range(-1.0f, 1.0f), 
+            //     0.1f, // Place slightly above the spawner's y position
+            //     Random.Range(-1.0f, 1.0f)
+            // );
+
             Vector3 randomPosition = cookieSpawner.position + new Vector3(
-                Random.Range(-1.0f, 1.0f), 
-                0.1f, // Place slightly above the spawner's y position
-                Random.Range(-1.0f, 1.0f)
+                Random.Range(-5,6),
+                5f, // Place slightly above the spawner's y position
+                Random.Range(-5,6)
             );
 
             // 1. Instantiate the cookie
