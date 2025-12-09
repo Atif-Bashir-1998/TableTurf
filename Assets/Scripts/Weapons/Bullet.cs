@@ -53,6 +53,6 @@ public class Bullet : MonoBehaviour
 
         // 3. IMMEDIATELY DESTROY THE BULLET upon impact
         // Note: Destroy doesn't happen instantly, which is why the 'hasHit' flag is vital.
-        // Destroy(gameObject);
+        Destroy(gameObject);
     }
 }

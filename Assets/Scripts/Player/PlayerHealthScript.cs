@@ -25,6 +25,14 @@ public class PlayerHealthScript : MonoBehaviour
 
     [SerializeField] float hitAnimationDuration = 0.5f;
 
+    [Header("Audio")]
+    [Tooltip("The AudioSource component on the Soldier.")]
+    [SerializeField] private AudioSource playerAudioSource; 
+    
+    public AudioClip[] soldierStartClips;
+    public AudioClip[] soldierHitClips;
+    public AudioClip[] soldierDeathClips;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,6 +40,11 @@ public class PlayerHealthScript : MonoBehaviour
         // healthDropCoroutine = StartCoroutine(HealthDropRoutine());
 
         animator = GetComponent<Animator>();
+
+        if (playerAudioSource != null)
+        {
+            AudioHelper.PlayRandomClip(playerAudioSource, soldierStartClips);
+        }
     }
 
     // Update is called once per frame
@@ -56,6 +69,11 @@ public class PlayerHealthScript : MonoBehaviour
     public void TakeDamage(int damageAmount)
     {
         if (isDead) return;
+
+        if (playerAudioSource != null)
+        {
+            AudioHelper.PlayRandomClip(playerAudioSource, soldierHitClips);
+        }
         
         currentHealth -= damageAmount;
         currentHealth = Mathf.Max(0, currentHealth);
@@ -73,6 +91,13 @@ public class PlayerHealthScript : MonoBehaviour
     private void Die()
     {
         if (isDead) return; // Prevent multiple death calls
+
+        if (soldierDeathClips.Length > 0)
+        {
+            AudioClip deathClip = soldierDeathClips[Random.Range(0, soldierDeathClips.Length)];
+            // Plays the sound at the location, independent of the dying object
+            AudioSource.PlayClipAtPoint(deathClip, transform.position, 1f);
+        }
         
         isDead = true;
 

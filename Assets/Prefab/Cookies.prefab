@@ -104,6 +104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a75ffb363c426deb9c91ae2498554e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CookieHealth
+  eatSoundClip: {fileID: 8300000, guid: 09c287db7a1274aaf867d82c567d3a83, type: 3}
+  eatSoundVolume: 0.8
 --- !u!54 &7644537605289095345
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -129,7 +131,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!65 &5246481555231736906
 BoxCollider:

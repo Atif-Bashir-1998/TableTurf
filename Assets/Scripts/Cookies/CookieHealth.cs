@@ -3,7 +3,13 @@ using UnityEngine;
 public class CookieHealth : MonoBehaviour
 {
     // Reference to the central manager
-    private CookieManager manager; 
+    private CookieManager manager;
+
+    [Header("Audio")]
+    [Tooltip("The sound clip to play when the cookie is eaten.")]
+    [SerializeField] private AudioClip eatSoundClip; 
+    [Tooltip("Volume of the sound when played at the cookie's location.")]
+    [SerializeField] private float eatSoundVolume = 0.8f;
 
     // Public method to set the manager reference after instantiation
     public void SetManager(CookieManager cookieManager)
@@ -32,6 +38,13 @@ public class CookieHealth : MonoBehaviour
 
     private void HandleEnemyCollision()
     {
+        if (eatSoundClip != null)
+        {
+            // PlayClipAtPoint creates a temporary GameObject with an AudioSource 
+            // at the given position and plays the clip, solving the destruction issue.
+            AudioSource.PlayClipAtPoint(eatSoundClip, transform.position, eatSoundVolume);
+        }
+        
         if (manager != null)
         {
             manager.CookieEaten();

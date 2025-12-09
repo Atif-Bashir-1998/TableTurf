@@ -24,6 +24,12 @@ public class PlayerMovementScript : MonoBehaviour
     private const string DEAD_PARAM_NAME = "isDead";
     private const string HIT_PARAM_NAME = "isHit";
 
+    [Header("Audio")]
+    [Tooltip("The AudioSource component on the Soldier.")]
+    [SerializeField] private AudioSource playerAudioSource; 
+    
+    public AudioClip[] soldierMovementClips;
+
     [SerializeField] float hitAnimationDuration = 0.5f;
 
     void Start()
@@ -53,6 +59,11 @@ public class PlayerMovementScript : MonoBehaviour
 
     public void MoveToTarget(Vector3 destination)
     {
+        if (playerAudioSource != null)
+        {
+            AudioHelper.PlayRandomClip(playerAudioSource, soldierMovementClips);
+        }
+
         targetPosition = destination;
         isMoving = true;
     }

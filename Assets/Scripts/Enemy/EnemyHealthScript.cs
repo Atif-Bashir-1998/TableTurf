@@ -22,6 +22,15 @@ public class EnemyHealthScript : Interactive
     private const string DEAD_PARAM_NAME = "isDead";
     private const string HIT_PARAM_NAME = "isHit";
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [Header("Audio")]
+    [Tooltip("The AudioSource component on the Soldier.")]
+    [SerializeField] private AudioSource enemyAudioSource; 
+    
+    public AudioClip[] enemyStartClips;
+    public AudioClip[] enemyHitClips;
+    public AudioClip[] enemyDeathClips;
+
     void Start()
     {
         currentHealth = maxHealth;
@@ -38,6 +47,11 @@ public class EnemyHealthScript : Interactive
         {
             playerShooting = FindFirstObjectByType<PlayerShootingScript>();
         }
+
+        if (enemyAudioSource != null)
+        {
+            AudioHelper.PlayRandomClip(enemyAudioSource, enemyStartClips);
+        }
     }
 
     // Update is called once per frame
@@ -46,7 +60,7 @@ public class EnemyHealthScript : Interactive
         
     }
 
-    public new void RightTwist()
+    public new void Interact()
     {
         Debug.Log("Right Twist");
 
@@ -90,6 +104,11 @@ public class EnemyHealthScript : Interactive
     public void TakeDamage(int damageAmount)
     {
         if (isDead) return;
+
+        if (enemyAudioSource != null)
+        {
+            AudioHelper.PlayRandomClip(enemyAudioSource, enemyHitClips);
+        }
         
         currentHealth -= damageAmount;
         currentHealth = Mathf.Max(0, currentHealth);
@@ -109,6 +128,13 @@ public class EnemyHealthScript : Interactive
         if (isDead) return; // Prevent multiple death calls
         
         isDead = true;
+
+        if (enemyDeathClips.Length > 0)
+        {
+            AudioClip deathClip = enemyDeathClips[Random.Range(0, enemyDeathClips.Length)];
+            // Plays the sound at the location, independent of the dying object
+            AudioSource.PlayClipAtPoint(deathClip, transform.position, 1f);
+        }
 
         // Stop all coroutines immediately
         // if (healthDropCoroutine != null)
