@@ -104,11 +104,6 @@ public class EnemyHealthScript : Interactive
     public void TakeDamage(int damageAmount)
     {
         if (isDead) return;
-
-        if (enemyAudioSource != null)
-        {
-            AudioHelper.PlayRandomClip(enemyAudioSource, enemyHitClips);
-        }
         
         currentHealth -= damageAmount;
         currentHealth = Mathf.Max(0, currentHealth);
@@ -120,6 +115,12 @@ public class EnemyHealthScript : Interactive
         if (currentHealth <= 0)
         {
             Die();
+        } else
+        {
+            if (enemyAudioSource != null)
+            {
+                AudioHelper.PlayRandomClip(enemyAudioSource, enemyHitClips);
+            }
         }
     }
 
