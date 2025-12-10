@@ -78,7 +78,7 @@ public class EnemySpawnerManager : MonoBehaviour
             
             // 4. WAVE END/REST
             Debug.Log($"Wave {currentWaveLevel} cleared! Resting for {waveRestTime} seconds.");
-            if (currentWaveLevel > 1 && SoundManager.Instance != null && waveStartAnnounceClip != null)
+            if (SoundManager.Instance != null && waveStartAnnounceClip != null)
             {
                 Debug.LogWarning("Done Announcement");
                 // We'll use a new function on SoundManager to play the unique clip
@@ -90,6 +90,8 @@ public class EnemySpawnerManager : MonoBehaviour
         }
 
         Debug.Log("MAX LEVEL REACHED. GAME COMPLETE!");
+
+        AppSceneManager.Instance.LoadScene(AppSceneManager.GameScene.Menu);
         // Optional: Trigger Game Win State
     }
     

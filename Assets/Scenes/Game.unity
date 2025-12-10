@@ -748,7 +748,7 @@ MonoBehaviour:
   maxActiveEnemies: 1
   spawnDelayBetweenEnemies: 1
   waveRestTime: 8
-  maxLevel: 6
+  maxLevel: 4
   waveStartAnnounceClip: {fileID: 8300000, guid: 77a98a021626aabc698626630970b09e, type: 3}
 --- !u!1001 &505509803
 PrefabInstance:
