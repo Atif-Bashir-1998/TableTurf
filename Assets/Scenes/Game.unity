@@ -683,6 +683,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5030170115437643465, guid: cbedd542f0f5eec47aa08311f42b5009, type: 3}
+      propertyPath: defaultDwellTimer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5030170115437643465, guid: cbedd542f0f5eec47aa08311f42b5009, type: 3}
       propertyPath: defaultInteractionMode
       value: 3
       objectReference: {fileID: 0}
