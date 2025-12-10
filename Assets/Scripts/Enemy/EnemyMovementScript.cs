@@ -6,7 +6,8 @@ public class EnemyMovementScript : MonoBehaviour
 
     [Header("Targeting and Movement")]
     [Tooltip("The Transform component of the player object the enemy should follow.")]
-    public Transform playerTarget;
+    // public Transform playerTarget;
+    private Transform playerTarget;
 
     // The CookieManager will ideally populate this.
     public Transform[] cookieTargets = new Transform[0]; 
@@ -42,19 +43,28 @@ public class EnemyMovementScript : MonoBehaviour
 
     void Start()
     {
-        // Initialize references
-        if (playerTarget == null)
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        if (playerObject != null)
         {
-            GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-            if (playerObject != null)
-                playerTarget = playerObject.transform;
-            else
-            {
-                Debug.LogError("EnemyMovementScript: Player object not found!");
-                enabled = false;
-                return;
-            }
+            playerTarget = playerObject.transform;
         }
+        else
+        {
+            Debug.LogError("EnemyMovementScript: Player object (with tag Player) not found)");
+        }
+        // Initialize references
+        // if (playerTarget == null)
+        // {
+        //     GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        //     if (playerObject != null)
+        //         playerTarget = playerObject.transform;
+        //     else
+        //     {
+        //         Debug.LogError("EnemyMovementScript: Player object not found!");
+        //         enabled = false;
+        //         return;
+        //     }
+        // }
         
         // Find the attack script on the same GameObject
         if (enemyAttack == null)
@@ -82,7 +92,7 @@ public class EnemyMovementScript : MonoBehaviour
             // Get the initial list of cookie targets
             cookieTargets = cookieManager.GetAllActiveCookieTransforms();
         }
-        }
+    }
 
     void Update()
     {

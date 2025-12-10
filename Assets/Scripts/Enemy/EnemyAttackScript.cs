@@ -5,8 +5,11 @@ public class EnemyAttackScript : MonoBehaviour
 {
     // --- External References ---
     [Header("References")]
-    [SerializeField] private PlayerMovementScript playerMovement;
-    [SerializeField] private PlayerHealthScript playerHealth;
+    // [SerializeField] private PlayerMovementScript playerMovement;
+    // [SerializeField] private PlayerHealthScript playerHealth;
+    private PlayerMovementScript playerMovement;
+    private PlayerHealthScript playerHealth;
+
     [SerializeField] private Animator animator;
 
     // --- Configuration ---
@@ -28,6 +31,26 @@ public class EnemyAttackScript : MonoBehaviour
     {
         if (animator == null) animator = GetComponent<Animator>();
         if (playerMovement == null) playerMovement = FindFirstObjectByType<PlayerMovementScript>();
+
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        
+        if (playerObject != null)
+        {
+            // Find the components on the dynamically found Player GameObject
+            playerMovement = playerObject.GetComponent<PlayerMovementScript>();
+            playerHealth = playerObject.GetComponent<PlayerHealthScript>();
+
+            if (playerHealth == null)
+            {
+                Debug.LogError("EnemyAttackScript: Could not find PlayerHealthScript on Player object.");
+            }
+            // Note: PlayerMovementScript reference might be optional depending on your logic
+        }
+        else
+        {
+            // The enemy cannot attack the player if the player doesn't exist.
+            Debug.LogError("EnemyAttackScript: Player object (with tag 'Player') not found!");
+        }
     }
 
     public void TryAttack(Transform target)

@@ -14,7 +14,7 @@ public class EnemyHealthScript : Interactive
 
     [SerializeField] private HealthbarScript healthbar;
 
-    // private Coroutine healthDropCoroutine;
+    private Coroutine healthDropCoroutine;
 
     [SerializeField] private Animator animator;
     private const string ATTACK_PARAM_NAME = "isAttacking";
@@ -31,10 +31,17 @@ public class EnemyHealthScript : Interactive
     public AudioClip[] enemyHitClips;
     public AudioClip[] enemyDeathClips;
 
+    private EnemySpawnPoint assignedSpawnPoint;
+
+    public void SetSpawnPoint(EnemySpawnPoint point)
+    {
+        assignedSpawnPoint = point;
+    }
+
     void Start()
     {
         currentHealth = maxHealth;
-        // healthDropCoroutine = StartCoroutine(HealthDropRoutine());
+        healthDropCoroutine = StartCoroutine(HealthDropRoutine());
 
         animator = GetComponent<Animator>();
 
@@ -81,13 +88,6 @@ public class EnemyHealthScript : Interactive
         }
     }
 
-    // public new void RightTwist()
-    // {
-    //     Debug.Log("Right Twist");
-
-    //     TakeDamage(1);
-    // }
-
     private IEnumerator HealthDropRoutine()
     {
         while (!isDead)
@@ -130,6 +130,15 @@ public class EnemyHealthScript : Interactive
         
         isDead = true;
 
+        // EnemyMovementScript movement = GetComponent<EnemyMovementScript>();
+        // Debug.Log("Movement");
+        // Debug.Log(movement);
+        // if (movement != null)
+        // {
+        //     movement.enabled = false;
+        //     Debug.Log("EnemyMovementScript disabled on death.");
+        // }
+
         if (enemyDeathClips.Length > 0)
         {
             AudioClip deathClip = enemyDeathClips[Random.Range(0, enemyDeathClips.Length)];
@@ -149,35 +158,48 @@ public class EnemyHealthScript : Interactive
         // Optional: Disable collider or other components
         // GetComponent<Collider>().enabled = false;
         
-        Debug.Log("Enemy has died!");
-
         if (animator != null)
         {
 
             Debug.Log("Death Animation");
-            // if(!hasPlayedDeathSound)
-            // {
-            //     SoundFXManager.instance.PlayRandomSoundFXClip(deathSoundClips, transform);
-            //     hasPlayedDeathSound = true;
-            // }
             animator.SetBool(MOVEMENT_PARAM_NAME, false);
             animator.SetBool(DEAD_PARAM_NAME, true);
             animator.SetBool(ATTACK_PARAM_NAME, false);
             animator.SetBool(HIT_PARAM_NAME, false);
-
-            DisableAfterDeath();
         }
         
+        if (assignedSpawnPoint != null && EnemySpawnerManager.Instance != null)
+        {
+            EnemySpawnerManager.Instance.MonsterDied(assignedSpawnPoint);
+        }
+
+        // Stop any existing coroutines (e.g., movement/attack loops)
+        StopAllCoroutines(); 
+
+        // Optional: Disable the collider immediately so the player/bullets don't interact with the corpse
+        Collider col = GetComponent<Collider>();
+        if (col != null) col.enabled = false;
+        
+        // Optional: Disable Rigidbody if present to ensure the body doesn't slide
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null) rb.isKinematic = true;
+
+        Debug.Log("Enemy has died!");
+
         // Optional: Start coroutine to disable script after death animation
         // StartCoroutine(DisableAfterDeath());
+        StartCoroutine(CleanupAfterDeath(3.5f));
     }
 
-    private IEnumerator DisableAfterDeath()
+    private IEnumerator CleanupAfterDeath(float waitTime)
     {
-        // Wait for death animation to start playing
-        yield return new WaitForSeconds(0.5f);
+        // Wait for the specified time (long enough for the animation and sound)
+        yield return new WaitForSeconds(waitTime);
         
-        // Completely disable this script to prevent any further updates
-        this.enabled = false;
+        // Log the final cleanup action
+        Debug.Log($"Destroying dead enemy: {gameObject.name}");
+
+        // The CRITICAL line: Delete the GameObject from the scene
+        Destroy(gameObject);
     }
 }
