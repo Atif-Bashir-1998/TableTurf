@@ -120,8 +120,35 @@ public class CameraInteract : MonoBehaviour
             {
                 // Trigger the 'Interact' method on the selected object.
                 selected.SendMessage("Interact");
-                // Reset the timer to 0 to prevent continuous firing (requires raycast to leave and re-enter).
-                timer = 0;
+                
+                // ************************************************
+                // ********** NEW CODE FOR IMMEDIATE RESET **********
+                // ************************************************
+                
+                // 1. Force the system to register the object as deselected internally.
+                // This makes the subsequent 'else if (selected)' block run.
+                Interactive justInteracted = selected; // Temporarily hold the reference
+                selected = null; 
+
+                // 2. Immediately re-select the object using the hit information, 
+                // which triggers the logic to reset the timer (timer = Time.time).
+                if (justInteracted != null)
+                {
+                    // Set the selected pointer back to the object we just interacted with
+                    selected = justInteracted;
+                    
+                    // Reset interaction timers/angles for the now re-selected object.
+                    timer = Time.time;
+                    
+                    // Capture the current camera Z-rotation (roll) as the starting point.
+                    startAngle = transform.rotation.eulerAngles.z > 180 ? transform.rotation.eulerAngles.z - 360 : transform.rotation.eulerAngles.z;
+                }
+
+                // ************************************************
+                // ****************** END NEW CODE ******************
+                // ************************************************
+                
+                // Old code: timer = 0; // Removing this is key, as we are now resetting the timer to Time.time
             }
             // Update the Dwell Circle's visual (e.g., fill amount) based on the progress.
             // Uses the "_Cutoff" shader property, clamping the progress between 0.0 and 1.0.
