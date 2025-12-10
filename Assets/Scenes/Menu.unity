@@ -712,9 +712,9 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 2
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.88629323, g: 0.88629323, b: 0.88629323, a: 1}
   m_Intensity: 4
-  m_Range: 20
+  m_Range: 12.57
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.802082
   m_CookieSize: 10
@@ -938,7 +938,8 @@ GameObject:
   - component: {fileID: 488873054}
   - component: {fileID: 488873053}
   - component: {fileID: 488873056}
-  - component: {fileID: 488873055}
+  - component: {fileID: 488873057}
+  - component: {fileID: 488873058}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -975,7 +976,23 @@ Transform:
   - {fileID: 1912329770}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &488873055
+--- !u!114 &488873056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488873052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e967a6aced511e859a00d52ed13c3ea2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  musicSource: {fileID: 488873057}
+  sfxSource: {fileID: 0}
+  killConfirmedClip: {fileID: 0}
+  menuMusicClip: {fileID: 8300000, guid: a7d93c827fb25c351a202678596a9400, type: 3}
+--- !u!82 &488873057
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1072,7 +1089,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &488873056
+--- !u!114 &488873058
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1081,12 +1098,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 488873052}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e967a6aced511e859a00d52ed13c3ea2, type: 3}
+  m_Script: {fileID: 11500000, guid: 35631174fccb292f59f3b89c759d714b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  musicSource: {fileID: 488873055}
-  sfxSource: {fileID: 488873055}
-  killConfirmedClip: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::MenuMusicController
 --- !u!1001 &524481671
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1928,6 +1942,50 @@ Transform:
   - {fileID: 959308593}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &937702744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 937702746}
+  - component: {fileID: 937702745}
+  m_Layer: 0
+  m_Name: GameMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &937702745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937702744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35631174fccb292f59f3b89c759d714b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuMusicController
+--- !u!4 &937702746
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937702744}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &948467813
 GameObject:
   m_ObjectHideFlags: 0
@@ -2188,13 +2246,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 975125589}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0.0000000074505797, y: 0.004209869, z: -0.051647086, w: 0.9986565}
   m_LocalPosition: {x: 0, y: 0, z: -0.504}
   m_LocalScale: {x: 1, y: 1, z: 0.11074276}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 71701254}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0.025, y: 0.482, z: -5.921}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -2229,8 +2287,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4279627775
+  m_fontColor: {r: 1, g: 0.9372549, b: 0.08235294, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2497,7 +2555,7 @@ GameObject:
   - component: {fileID: 1235953099}
   - component: {fileID: 1235953098}
   m_Layer: 5
-  m_Name: PlayBtnText
+  m_Name: TrainBtnText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2510,13 +2568,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1235953096}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0.2750146, w: 0.96144015}
   m_LocalPosition: {x: 0, y: 0, z: -0.504}
   m_LocalScale: {x: 1, y: 1, z: 0.11074276}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1288822051}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -31.926}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -2551,8 +2609,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4279627775
+  m_fontColor: {r: 1, g: 0.9372549, b: 0.08235294, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3402,13 +3460,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1806979496}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: 0.3235487, w: 0.9462116}
   m_LocalPosition: {x: 0, y: 0, z: -0.504}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1689044484}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 37.755}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
@@ -3443,8 +3501,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4279627775
+  m_fontColor: {r: 1, g: 0.9375921, b: 0.08160514, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4077,19 +4135,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 1a62fc6009198c574b38817ece4dc315, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.7
+      value: 1.18
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a62fc6009198c574b38817ece4dc315, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.7
+      value: 1.18
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a62fc6009198c574b38817ece4dc315, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.7
+      value: 1.18
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a62fc6009198c574b38817ece4dc315, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.272
+      value: 1.79
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1a62fc6009198c574b38817ece4dc315, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4269,3 +4327,4 @@ SceneRoots:
   - {fileID: 1689343022}
   - {fileID: 1434840390}
   - {fileID: 18328468}
+  - {fileID: 937702746}

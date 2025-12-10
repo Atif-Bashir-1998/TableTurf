@@ -41,7 +41,7 @@ public class EnemyHealthScript : Interactive
     void Start()
     {
         currentHealth = maxHealth;
-        healthDropCoroutine = StartCoroutine(HealthDropRoutine());
+        // healthDropCoroutine = StartCoroutine(HealthDropRoutine());
 
         animator = GetComponent<Animator>();
 

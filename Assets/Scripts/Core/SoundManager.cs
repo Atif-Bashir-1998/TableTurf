@@ -14,6 +14,7 @@ public class SoundManager : MonoBehaviour
 
     [Header("Global Audio Clips")]
     public AudioClip killConfirmedClip;
+    public AudioClip menuMusicClip;
     // public AudioClip uiClickClip; 
 
     private void Awake()
@@ -46,6 +47,32 @@ public class SoundManager : MonoBehaviour
         PlaySFX(clip, 1.0f); 
     }
 
-    // You can add more specialized functions here:
-    // public void PlayMusic(AudioClip clip) { ... }
+    public void PlayMusic(AudioClip clip)
+    {
+        if (musicSource == null)
+        {
+            Debug.LogError("SoundManager: musicSource AudioSource is not assigned!");
+            return;
+        }
+
+        if (clip != null && musicSource.clip != clip)
+        {
+            musicSource.clip = clip;
+            musicSource.loop = true; // Ensure it is set to loop
+            musicSource.Play();
+        }
+        else if (clip != null && musicSource.clip == clip && !musicSource.isPlaying)
+        {
+             // If the clip is already set but was paused/stopped, just play it
+            musicSource.Play();
+        }
+    }
+
+    public void StopMusic()
+    {
+        if (musicSource != null && musicSource.isPlaying)
+        {
+            musicSource.Stop();
+        }
+    }
 }
