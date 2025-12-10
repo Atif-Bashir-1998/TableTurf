@@ -327,14 +327,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 298151489}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.66, y: 0.59, z: 3.67}
+  m_LocalRotation: {x: -0, y: -0.316487, z: -0, w: 0.94859684}
+  m_LocalPosition: {x: -2.28, y: 0.59, z: 0.69}
   m_LocalScale: {x: 1, y: 1, z: 0.39098}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 71701254}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -36.901, z: 0}
 --- !u!54 &298151495
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -676,7 +676,7 @@ Transform:
   m_GameObject: {fileID: 907292807}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.75, y: 1.76, z: -2.88}
+  m_LocalPosition: {x: 0, y: 1.76, z: -2.42}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -984,9 +984,9 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294638330
-  m_fontColor: {r: 0.98052865, g: 0.98052865, b: 0.98052865, a: 1}
-  m_enableVertexGradient: 0
+    rgba: 4279627775
+  m_fontColor: {r: 1, g: 0.9372549, b: 0.08235294, a: 1}
+  m_enableVertexGradient: 1
   m_colorMode: 3
   m_fontColorGradient:
     topLeft: {r: 1, g: 1, b: 1, a: 1}
