@@ -746,7 +746,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnerManager
   enemyPrefab: {fileID: 4928077484492402943, guid: c304f6954802ed2ee8371b6fc40073e0, type: 3}
   maxActiveEnemies: 1
-  spawnCooldown: 5
+  spawnDelayBetweenEnemies: 1
+  waveRestTime: 8
+  maxLevel: 6
+  waveStartAnnounceClip: {fileID: 8300000, guid: 77a98a021626aabc698626630970b09e, type: 3}
 --- !u!1001 &505509803
 PrefabInstance:
   m_ObjectHideFlags: 0

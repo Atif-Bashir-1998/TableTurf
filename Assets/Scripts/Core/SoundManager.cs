@@ -40,6 +40,12 @@ public class SoundManager : MonoBehaviour
         }
     }
 
+    public void PlayWaveAnnouncement(AudioClip clip)
+    {
+        // Ensures the announcement is played with high priority/volume
+        PlaySFX(clip, 1.0f); 
+    }
+
     // You can add more specialized functions here:
     // public void PlayMusic(AudioClip clip) { ... }
 }
